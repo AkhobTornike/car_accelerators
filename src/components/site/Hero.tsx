@@ -42,9 +42,6 @@ export default function Hero({ t, quoteMessage }: { t: SiteContent['hero']; quot
         <figure className="hero-photo">
           <div className="frame">
             <Image src="/images/hero.jpg" alt={t.photoAlt} width={1100} height={734} priority />
-            <figcaption className="photo-tag">
-              <b>{t.photoModel}</b> · {t.photoTag}
-            </figcaption>
           </div>
         </figure>
       </div>

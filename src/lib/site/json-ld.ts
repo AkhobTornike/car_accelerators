@@ -7,9 +7,7 @@ export interface JsonLdCatalogBattery {
 
 export interface JsonLdContact {
   phoneDisplay: string;
-  address: string;
   hours: string;
-  email: string;
 }
 
 const AVAILABILITY = {
@@ -23,7 +21,7 @@ export function availabilityOf(stock: JsonLdCatalogBattery['stock']): string {
 }
 
 const DEFAULT_DESCRIPTION =
-  'Car accumulator sales, fitment confirmation, delivery and installation in Tbilisi. Quote by WhatsApp, phone or Telegram.';
+  'Car accumulator sales, fitment confirmation, delivery and installation in Tbilisi. Quote by WhatsApp or phone.';
 
 export function buildJsonLd(
   siteUrl: string,
@@ -43,8 +41,8 @@ export function buildJsonLd(
         inLanguage,
         description,
         telephone: contact.phoneDisplay,
-        email: contact.email,
-        address: { '@type': 'PostalAddress', streetAddress: contact.address, addressLocality: 'Tbilisi', addressCountry: 'GE' },
+        address: { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' },
+        areaServed: 'Tbilisi',
         openingHours: contact.hours,
         priceRange: '₾₾',
       },

@@ -6,30 +6,7 @@ import { contact, telLink, waLink } from '@/lib/site/contact';
 import { fill } from '@/lib/i18n/i18n';
 import type { SiteContent } from './content';
 
-const CHANNEL_ICONS: Record<string, string> = { WhatsApp: '#i-wa', Call: '#i-phone', Telegram: '#i-send', Email: '#i-mail' };
-
-function CopyButton({ value, label }: { value: string; label: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      className={copied ? 'copy copied' : 'copy'}
-      type="button"
-      aria-label={label}
-      onClick={() => {
-        const done = () => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1200);
-        };
-        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(value).then(done, done);
-        else done();
-      }}
-    >
-      <svg className="ic" aria-hidden="true">
-        <use href="#i-copy" />
-      </svg>
-    </button>
-  );
-}
+const CHANNEL_ICONS: Record<string, string> = { WhatsApp: '#i-wa', Call: '#i-phone', 'ზარი': '#i-phone' };
 
 function QuoteForm({ t: c }: { t: SiteContent['contact'] }) {
   const [name, setName] = useState('');
@@ -191,34 +168,6 @@ export default function Contact({ t: c, quoteMessage }: { t: SiteContent['contac
                 <span>{contact.phoneDisplay}</span>
               </span>
             </a>
-            <div className="chan">
-              <span className="cic">
-                <svg className="ic" aria-hidden="true">
-                  <use href="#i-send" />
-                </svg>
-              </span>
-              <span className="ct">
-                <b>{c.telegramTitle}</b>
-                <span>
-                  <a href={contact.telegram} target="_blank" rel="noopener">
-                    {contact.telegramHandle}
-                  </a>
-                </span>
-              </span>
-              <CopyButton value={contact.telegramHandle} label={c.copyTelegram} />
-            </div>
-            <div className="chan">
-              <span className="cic">
-                <svg className="ic" aria-hidden="true">
-                  <use href="#i-mail" />
-                </svg>
-              </span>
-              <span className="ct">
-                <b>{c.emailTitle}</b>
-                <span>{contact.email}</span>
-              </span>
-              <CopyButton value={contact.email} label={c.copyEmail} />
-            </div>
             <a className="chan" href={contact.facebook} target="_blank" rel="noopener">
               <span className="cic">
                 <svg className="ic" aria-hidden="true">
@@ -227,7 +176,7 @@ export default function Contact({ t: c, quoteMessage }: { t: SiteContent['contac
               </span>
               <span className="ct">
                 <b>{c.facebookTitle}</b>
-                <span>{contact.facebook.replace('https://', '')}</span>
+                <span>AMPERA.GE</span>
               </span>
             </a>
             <a className="chan" href={contact.instagram} target="_blank" rel="noopener">
@@ -247,9 +196,8 @@ export default function Contact({ t: c, quoteMessage }: { t: SiteContent['contac
               </svg>
               <span>
                 {c.hoursPrefix} <span className="mono">{c.hoursDays}</span>
-                {c.hoursMid}
                 <br />
-                {c.hoursWarehouse} <span className="mono">{c.hoursAddress}</span> {c.hoursSuffix}
+                {c.serviceArea}
               </span>
             </div>
           </div>
