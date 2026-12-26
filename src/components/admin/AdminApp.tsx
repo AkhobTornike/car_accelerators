@@ -57,6 +57,7 @@ export default function AdminApp() {
   if (!user) {
     return (
       <div className="admin-login">
+        <AutoInputGuard onDetected={onAutoInput} />
         <p className="eyebrow">{labels.shopName}</p>
         <h1 className="h2">{labels.loginTitle}</h1>
         <p className="admin-hint">{labels.loginText}</p>
