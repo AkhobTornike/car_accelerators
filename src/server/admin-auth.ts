@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { getAuth } from 'firebase-admin/auth';
 import { getAdminApp } from './firebase-app';
 import { validAdminSegments, rotates } from './admin-path';
-import { getAdminEpoch, registerAdminAccess, type DeviceStatus } from './security-state';
+import { blockedUntil, getAdminEpoch, registerAdminAccess, type DeviceStatus } from './security-state';
 import { sendDeviceRequestAlert, sendSecurityAlert } from './security-alert';
 
 // Who may call /api/admin/*:
@@ -63,6 +63,9 @@ export async function authorizeAdmin(request: Request, now = Date.now(), opts: {
   if (f && now - f.since < WINDOW_MS && f.count >= MAX_FAILURES) {
     return refuse(deny(429, 'too_many_attempts', { 'Retry-After': String(Math.ceil((f.since + WINDOW_MS - now) / 1000)) }));
   }
+
+  const until = ip === 'unknown' ? null : await blockedUntil(ip, now);
+  if (until) return refuse(deny(403, 'ip_blocked', { 'Retry-After': String(Math.ceil((until - now) / 1000)) }));
 
   const given = request.headers.get('authorization')?.match(/^Bearer (.+)$/)?.[1] ?? '';
   const verdict = await judge(given, staticToken, emails);

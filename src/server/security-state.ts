@@ -13,11 +13,14 @@ import { getDb } from './firestore-db';
 
 export const COOLDOWN_MS = 10 * 60_000;
 const MAX_IPS = 50;
+export const BLOCK_MS = 24 * 60 * 60_000;
+const MAX_BLOCKED = 100;
 const EPOCH_CACHE_MS = 15_000;
 
 export interface SecurityEvent { at: string; reason: RotationReason; ip: string; email: string | null }
 export interface PendingDevice { ip: string; email: string | null; at: string }
-export interface SecurityState { epoch: number; knownIps: string[]; lastRotationAt: number; events: SecurityEvent[]; pending: PendingDevice[] }
+export interface SecurityState { epoch: number; knownIps: string[]; lastRotationAt: number; events: SecurityEvent[]; pending: PendingDevice[]; blocked?: BlockedIp[] }
+export interface BlockedIp { ip: string; until: number }
 export type RotationReason = 'wrong-email' | 'device-rejected';
 export type DeviceStatus = 'trusted' | 'pending';
 export interface AccessEvent { ip: string; email: string | null; allowed: boolean }
@@ -25,7 +28,7 @@ export interface Rotation { reason: RotationReason; ip: string; email: string | 
 
 const MAX_EVENTS = 20;
 const MAX_PENDING = 10;
-const empty = (): SecurityState => ({ epoch: 0, knownIps: [], lastRotationAt: 0, events: [], pending: [] });
+const empty = (): SecurityState => ({ epoch: 0, knownIps: [], lastRotationAt: 0, events: [], pending: [], blocked: [] });
 
 export interface Decision { state: SecurityState; rotation: Rotation | null; device: DeviceStatus; newPending: PendingDevice | null }
 
@@ -86,6 +89,7 @@ const firestoreStore = (): Store => {
     lastRotationAt: Number(d?.lastRotationAt ?? 0),
     events: Array.isArray(d?.events) ? (d.events as SecurityEvent[]) : [],
     pending: Array.isArray(d?.pending) ? (d.pending as PendingDevice[]) : [],
+    blocked: Array.isArray(d?.blocked) ? (d.blocked as BlockedIp[]) : [],
   });
   return {
     read: async () => parse((await ref().get()).data()),
@@ -175,8 +179,33 @@ export async function rejectDevice(ip: string, now = Date.now()): Promise<Rotati
   return r;
 }
 
+let blockedCache: { list: BlockedIp[]; at: number } | null = null;
+
+/** Shuts an address out of the admin API for a day (text appeared in the panel that nobody typed). Expired entries are dropped. */
+export async function blockIp(ip: string, now = Date.now()): Promise<void> {
+  const list = await store().update((s) => {
+    const rest = (s.blocked ?? []).filter((b) => b.until > now && b.ip !== ip);
+    const blocked = [...rest, { ip, until: now + BLOCK_MS }].slice(-MAX_BLOCKED);
+    return { state: { ...s, blocked }, result: blocked };
+  });
+  blockedCache = { list, at: now };
+}
+
+/** When the block of this address ends, or null. Cached for a few seconds; a broken database blocks nobody. */
+export async function blockedUntil(ip: string, now = Date.now()): Promise<number | null> {
+  if (!blockedCache || now - blockedCache.at >= EPOCH_CACHE_MS) {
+    try {
+      blockedCache = { list: (await store().read()).blocked ?? [], at: now };
+    } catch {
+      return null;
+    }
+  }
+  return blockedCache.list.find((b) => b.ip === ip && b.until > now)?.until ?? null;
+}
+
 export function resetSecurityStateForTests() {
   memoryState = empty();
+  blockedCache = null;
   epochCache = null;
   knownCache.clear();
 }
