@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { getSecurityStatus, type SecurityStatus } from '@/lib/admin-api';
+import { getSecurityStatus, reportAutoInput, type SecurityStatus } from '@/lib/admin-api';
 import { getFirebaseAuth } from '@/lib/firebase-client';
+import AutoInputGuard from './AutoInputGuard';
 import DeviceRequests from './DeviceRequests';
 import ExportPanel from './ExportPanel';
 import NewSale from './NewSale';
@@ -18,6 +19,8 @@ export default function AdminApp() {
   const [tab, setTab] = useState<Tab>('new');
   const [security, setSecurity] = useState<SecurityStatus | null>(null);
 
+  const [blocked, setBlocked] = useState(false);
+
   useEffect(() => onAuthStateChanged(getFirebaseAuth(), setUser), []);
 
   // Every few seconds ask the server about this session: still valid? is this device trusted? who is waiting for approval?
@@ -25,7 +28,8 @@ export default function AdminApp() {
   const refresh = useCallback(() => {
     getSecurityStatus()
       .then(setSecurity)
-      .catch((e: { status?: number }) => {
+      .catch((e: { status?: number; code?: string }) => {
+        if (e?.code === 'ip_blocked') setBlocked(true);
         if (e?.status === 401) void signOut(getFirebaseAuth()).finally(() => window.location.reload());
       });
   }, []);
@@ -36,6 +40,11 @@ export default function AdminApp() {
     const timer = window.setInterval(refresh, 15_000);
     return () => window.clearInterval(timer);
   }, [user, refresh]);
+
+  const onAutoInput = useCallback(() => {
+    setBlocked(true); // take the panel away at once, even if the report is slow
+    void reportAutoInput().catch(() => {});
+  }, []);
 
   async function signIn() {
     await signInWithPopup(getFirebaseAuth(), new GoogleAuthProvider());
@@ -48,12 +57,23 @@ export default function AdminApp() {
   if (!user) {
     return (
       <div className="admin-login">
+        <AutoInputGuard onDetected={onAutoInput} />
         <p className="eyebrow">{labels.shopName}</p>
         <h1 className="h2">{labels.loginTitle}</h1>
         <p className="admin-hint">{labels.loginText}</p>
         <button className="btn btn-solid" type="button" onClick={() => void signIn()}>
           {labels.loginButton}
         </button>
+      </div>
+    );
+  }
+
+  if (blocked) {
+    return (
+      <div className="admin-login">
+        <p className="eyebrow">{labels.shopName}</p>
+        <h1 className="h2">{labels.blocked.title}</h1>
+        <p className="admin-hint">{labels.blocked.text}</p>
       </div>
     );
   }
@@ -75,6 +95,7 @@ export default function AdminApp() {
 
   return (
     <div>
+      <AutoInputGuard onDetected={onAutoInput} />
       <div className="admin-bar">
         <span className="admin-user">{user.email}</span>
         <button className="btn btn-line btn-sm" type="button" onClick={() => void signOutNow()}>

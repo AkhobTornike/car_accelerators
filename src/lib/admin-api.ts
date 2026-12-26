@@ -254,6 +254,10 @@ export async function getSecurityStatus(getToken?: TokenGetter): Promise<Securit
   return (await (await adminFetch('/api/admin/security', undefined, getToken)).json()) as SecurityStatus;
 }
 
+export async function reportAutoInput(getToken?: TokenGetter): Promise<void> {
+  await adminFetch('/api/admin/security/block', { method: 'POST' }, getToken);
+}
+
 export async function decideDevice(ip: string, approve: boolean, getToken?: TokenGetter): Promise<{ ok: boolean; rotated: boolean }> {
   const res = await adminFetch(
     '/api/admin/security/decide',
