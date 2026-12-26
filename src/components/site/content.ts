@@ -56,8 +56,6 @@ export interface SiteContent {
     call: string;
     facts: string[];
     photoAlt: string;
-    photoModel: string;
-    photoTag: string;
   };
   finder: {
     eyebrow: string;
@@ -190,19 +188,11 @@ export interface SiteContent {
     quoteNote: string;
     whatsappTitle: string;
     counterTitle: string;
-    telegramTitle: string;
-    emailTitle: string;
     facebookTitle: string;
     instagramTitle: string;
-    copyTelegram: string;
-    copyEmail: string;
-    copied: string;
     hoursPrefix: string;
     hoursDays: string;
-    hoursMid: string;
-    hoursWarehouse: string;
-    hoursAddress: string;
-    hoursSuffix: string;
+    serviceArea: string;
   };
   footer: { navLabel: string; nav: { label: string; href: string }[] };
   mbar: { navLabel: string; whatsapp: string; call: string };
@@ -216,8 +206,8 @@ export const en: SiteContent = {
   menu: 'Menu',
   meta: {
     title: 'AMPERA.GE — Car batteries in Tbilisi',
-    description: 'Find the right car battery by vehicle or old-battery code. Fitment confirmed, same-day delivery and installation in Tbilisi.',
-    ogDescription: 'Find the right car battery by vehicle or old-battery code. Same-day delivery and installation.',
+    description: 'Find the right car battery by vehicle or old-battery code. Fitment confirmed, delivery and installation in Tbilisi in about 1 hour.',
+    ogDescription: 'Find the right car battery by vehicle or old-battery code. Delivery and installation in about 1 hour.',
   },
   switcher: { ka: 'ქართ', en: 'EN' },
   common: { quoteMessage: 'Hello, I need a car battery. Please send me a quote.' },
@@ -232,16 +222,14 @@ export const en: SiteContent = {
     { label: 'Contact', href: '#contact' },
   ],
   hero: {
-    eyebrow: 'Tbilisi · Car accumulators · Since 2009',
+    eyebrow: 'Tbilisi · Car accumulators',
     titleA: 'Right battery.',
     titleB: 'First start.',
-    lede: 'Search by your car, or by the code printed on your old battery. We confirm fitment, quote on WhatsApp, and fit it the same day. One expert owns your order from first message to installed terminals.',
+    lede: 'Search by your car, or by the code printed on your old battery. We confirm fitment, quote on WhatsApp, and deliver and fit it in about 1 hour. One expert owns your order from first message to installed terminals.',
     whatsapp: 'WhatsApp us',
     call: 'Call the counter',
-    facts: ['24–48 mo warranty', 'Fitment confirmed before dispatch', 'Same-day delivery & install'],
-    photoAlt: 'AMPER AGM 68 battery on the counter test bay',
-    photoModel: 'AMPER AGM 68',
-    photoTag: 'bay check №4 812',
+    facts: ['12–24 mo warranty', 'Fitment confirmed before dispatch', 'Delivery & install in about 1 hour'],
+    photoAlt: 'Car battery on the test bay',
   },
   finder: {
     eyebrow: 'Battery finder',
@@ -392,7 +380,7 @@ export const en: SiteContent = {
     figure: {
       label: 'Diagram of a car battery label: capacity, cold cranking amps, date code and terminal polarity',
       polarity: 'POSITIVE LEFT · L+',
-      brand: 'AMPER S60',
+      brand: 'AMPERA.GE',
       spec: '12V',
       specAh: '60Ah',
       specCca: 'CCA',
@@ -408,8 +396,8 @@ export const en: SiteContent = {
     items: [
       { title: 'Real stock, real numbers', text: 'The catalog mirrors the shelf. If WhatsApp says 6 units, there are 6 units.' },
       { title: 'Fitment checked before dispatch', text: 'Tray dimensions, terminal polarity and start-stop profile are verified for your VIN — not assumed.' },
-      { title: 'Warranty handled in-house', text: 'Claims are tested and swapped here, not shipped to a factory. Replacement within 48 hours of a confirmed fault.' },
-      { title: 'Old battery buy-back', text: 'Every dead unit we take off your hands is knocked off the invoice — 20 to 40 ₾ by size.' },
+      { title: 'Warranty handled in-house', text: 'Claims are tested and swapped here, not shipped to a factory.' },
+      { title: 'Old battery buy-back', text: 'Prices are already calculated with your old battery handed in.' },
     ],
     photoAlt: 'Fitting bay: technician checking a battery before dispatch',
     photoCaption: 'BAY 2 · FITMENT CHECK BEFORE DISPATCH',
@@ -441,7 +429,7 @@ export const en: SiteContent = {
       },
       {
         q: 'Will you take my old battery?',
-        a: 'Yes — with every installation, and on its own too. Buy-back pays 20–40 ₾ by size, and dead batteries are recycled properly rather than ending up in a ravine.',
+        a: 'Yes — with every installation, and on its own too. Our prices already include the hand-in, and dead batteries are recycled properly rather than ending up in a ravine.',
       },
       {
         q: 'I only know the code on my old battery.',
@@ -458,9 +446,9 @@ export const en: SiteContent = {
     vehicle: 'Vehicle — year, make, model',
     vehiclePlaceholder: '2018 VW Passat 1.4 TSI',
     battery: 'Battery / code (if known)',
-    batteryPlaceholder: 'AMPER AGM 68',
+    batteryPlaceholder: '60Ah 540A',
     channel: 'Preferred channel',
-    channels: ['WhatsApp', 'Call', 'Telegram', 'Email'],
+    channels: ['WhatsApp', 'Call'],
     note: 'Note (optional)',
     notePlaceholder: 'Need it fitted today, car sits in Vake.',
     submit: 'Request quote',
@@ -476,19 +464,11 @@ export const en: SiteContent = {
     quoteNote: 'Note: {v}',
     whatsappTitle: 'WhatsApp — fastest',
     counterTitle: 'Counter line',
-    telegramTitle: 'Telegram',
-    emailTitle: 'Email',
     facebookTitle: 'Facebook',
     instagramTitle: 'Instagram',
-    copyTelegram: 'Copy Telegram handle',
-    copyEmail: 'Copy email address',
-    copied: 'Copied',
     hoursPrefix: 'Counter hours',
-    hoursDays: 'MON–SAT 09:00–19:00',
-    hoursMid: ', Sunday closed.',
-    hoursWarehouse: 'Warehouse & fitting bays:',
-    hoursAddress: '12 Kakheti Hwy, Tbilisi',
-    hoursSuffix: '— same-day delivery across the city, Rustavi and Mtskheta.',
+    hoursDays: 'DAILY 09:00–00:00',
+    serviceArea: 'Delivery and installation across Tbilisi',
   },
   footer: {
     navLabel: 'Footer',
@@ -514,8 +494,8 @@ export const ka: SiteContent = {
   "menu": "მენიუ",
   "meta": {
     "title": "AMPERA.GE — ავტო აკუმულატორები თბილისში",
-    "description": "შეარჩიეთ შესაფერისი ავტო აკუმულატორი ავტომობილის მოდელით ან ძველი აკუმულატორის კოდით. თავსებადობის გადამოწმება, მიტანა და მონტაჟი იმავე დღეს თბილისში.",
-    "ogDescription": "შეარჩიეთ შესაფერისი ავტო აკუმულატორი ავტომობილის მოდელით ან ძველი აკუმულატორის კოდით. მიტანა და მონტაჟი იმავე დღეს."
+    "description": "შეარჩიეთ შესაფერისი ავტო აკუმულატორი ავტომობილის მოდელით ან ძველი აკუმულატორის კოდით. თავსებადობის გადამოწმება, მიტანა და მონტაჟი თბილისში დაახლოებით 1 საათში.",
+    "ogDescription": "შეარჩიეთ შესაფერისი ავტო აკუმულატორი ავტომობილის მოდელით ან ძველი აკუმულატორის კოდით. მიტანა და მონტაჟი დაახლოებით 1 საათში."
   },
   "switcher": {
     "ka": "ქართ",
@@ -553,20 +533,18 @@ export const ka: SiteContent = {
     }
   ],
   "hero": {
-    "eyebrow": "თბილისი · ავტო აკუმულატორები · 2009 წლიდან",
+    "eyebrow": "თბილისი · ავტო აკუმულატორები",
     "titleA": "სწორი აკუმულატორი.",
     "titleB": "უპრობლემო დაქოქვა.",
-    "lede": "მოძებნეთ აკუმულატორი თქვენი ავტომობილის მოდელით ან ძველი აკუმულატორის კოდით. ჩვენ გადავამოწმებთ თავსებადობას, ფასს WhatsApp-ზე მოგწერთ და იმავე დღეს დაგიმონტაჟებთ. პირველი შეტყობინებიდან მონტაჟამდე თქვენს შეკვეთას ერთი სპეციალისტი გაუძღვება.",
+    "lede": "მოძებნეთ აკუმულატორი თქვენი ავტომობილის მოდელით ან ძველი აკუმულატორის კოდით. ჩვენ გადავამოწმებთ თავსებადობას, ფასს WhatsApp-ზე მოგწერთ და დაახლოებით 1 საათში მოგიტანთ და დაგიმონტაჟებთ. პირველი შეტყობინებიდან მონტაჟამდე თქვენს შეკვეთას ერთი სპეციალისტი გაუძღვება.",
     "whatsapp": "მოგვწერეთ WhatsApp-ზე",
     "call": "დაგვირეკეთ",
     "facts": [
-      "გარანტია 24–48 თვე",
+      "გარანტია 12–24 თვე",
       "თავსებადობა მოწმდება გაგზავნამდე",
-      "მიტანა და მონტაჟი იმავე დღეს"
+      "მიტანა და მონტაჟი დაახლოებით 1 საათში"
     ],
-    "photoAlt": "AMPER AGM 68 აკუმულატორი სატესტო სტენდზე",
-    "photoModel": "AMPER AGM 68",
-    "photoTag": "ტესტი №4 812"
+    "photoAlt": "ავტო აკუმულატორი სატესტო სტენდზე",
   },
   "finder": {
     "eyebrow": "აკუმულატორის ძიება",
@@ -758,7 +736,7 @@ export const ka: SiteContent = {
     "figure": {
       "label": "ავტოაკუმულატორის ეტიკეტის სქემა: ტევადობა, ცივი სტარტის დენი, წარმოების თარიღი და პოლუსების განლაგება",
       "polarity": "პლუსი მარცხნივ · L+",
-      "brand": "AMPER S60",
+      "brand": "AMPERA.GE",
       "spec": "12V",
       "specAh": "60Ah",
       "specCca": "CCA",
@@ -782,11 +760,11 @@ export const ka: SiteContent = {
       },
       {
         "title": "გარანტიას ადგილზე ვამუშავებთ",
-        "text": "პრეტენზიას ჩვენთანვე ვამოწმებთ და ვცვლით, ქარხანაში არ ვაგზავნით. დადასტურებული წუნის შემთხვევაში შეცვლა 48 საათში ხდება."
+        "text": "პრეტენზიას ჩვენთანვე ვამოწმებთ და ვცვლით, ქარხანაში არ ვაგზავნით."
       },
       {
         "title": "ძველი აკუმულატორის ჩაბარება",
-        "text": "ყოველი ძველი აკუმულატორის ჩაბარებისას ღირებულებას 20-დან 40 ₾-მდე ფასდაკლება აკლდება, ზომის მიხედვით."
+        "text": "ფასები უკვე ძველი აკუმულატორის ჩაბარებითაა დათვლილი."
       }
     ],
     "photoAlt": "სამონტაჟო სივრცე: ტექნიკოსი აკუმულატორს ამოწმებს გაგზავნამდე",
@@ -831,7 +809,7 @@ export const ka: SiteContent = {
       },
       {
         "q": "ჩემს ძველ აკუმულატორს ჩაიბარებთ?",
-        "a": "დიახ — როგორც მონტაჟისას, ისე ცალკე. ჩაბარებისას ზომის მიხედვით 20–40 ₾-ს გიხდით, გამოუსადეგარი აკუმულატორები კი უსაფრთხოდ გადამუშავდება და გარემოს არ აბინძურებს."
+        "a": "დიახ — როგორც მონტაჟისას, ისე ცალკე. ფასები უკვე ჩაბარებითაა დათვლილი, გამოუსადეგარი აკუმულატორები კი უსაფრთხოდ გადამუშავდება და გარემოს არ აბინძურებს."
       },
       {
         "q": "მხოლოდ ძველ აკუმულატორზე მითითებული კოდი ვიცი.",
@@ -848,13 +826,11 @@ export const ka: SiteContent = {
     "vehicle": "მანქანა — წელი, მარკა, მოდელი",
     "vehiclePlaceholder": "2018 VW Passat 1.4 TSI",
     "battery": "აკუმულატორი / კოდი (თუ იცით)",
-    "batteryPlaceholder": "AMPER AGM 68",
+    "batteryPlaceholder": "60Ah 540A",
     "channel": "სასურველი არხი",
     "channels": [
       "WhatsApp",
-      "ზარი",
-      "Telegram",
-      "ელფოსტა"
+      "ზარი"
     ],
     "note": "შენიშვნა (სურვილისამებრ)",
     "notePlaceholder": "დღესვე მჭირდება მონტაჟი, ავტომობილი ვაკეშია.",
@@ -871,19 +847,11 @@ export const ka: SiteContent = {
     "quoteNote": "შენიშვნა: {v}",
     "whatsappTitle": "WhatsApp — ყველაზე სწრაფი კავშირი",
     "counterTitle": "საკონტაქტო ხაზი",
-    "telegramTitle": "Telegram",
-    "emailTitle": "ელფოსტა",
     "facebookTitle": "Facebook",
     "instagramTitle": "Instagram",
-    "copyTelegram": "Telegram-ის სახელის კოპირება",
-    "copyEmail": "ელფოსტის მისამართის კოპირება",
-    "copied": "დაკოპირდა",
     "hoursPrefix": "სამუშაო საათები",
-    "hoursDays": "ორშ–შაბ 09:00–19:00",
-    "hoursMid": ", კვირა დასვენების დღეა.",
-    "hoursWarehouse": "საწყობი და სამონტაჟო პუნქტები:",
-    "hoursAddress": "კახეთის გზატკეცილი 12, თბილისი",
-    "hoursSuffix": "— მიტანა იმავე დღეს მთელ თბილისში, რუსთავსა და მცხეთაში."
+    "hoursDays": "ყოველდღე 09:00–00:00",
+    "serviceArea": "მიტანა და მონტაჟი მთელ თბილისში",
   },
   "footer": {
     "navLabel": "ქვედა მენიუ",

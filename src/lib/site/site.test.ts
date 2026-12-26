@@ -11,29 +11,24 @@ describe('contact', () => {
   it('builds tel links', () => {
     expect(telLink()).toBe(`tel:${contact.phone}`);
   });
-  it('falls back to demo numbers without env', async () => {
+  it('falls back to the shop numbers without env', async () => {
     vi.resetModules();
     delete process.env.NEXT_PUBLIC_SHOP_PHONE;
     delete process.env.NEXT_PUBLIC_SHOP_WHATSAPP;
-    delete process.env.NEXT_PUBLIC_SHOP_EMAIL;
     const m = await import('./contact');
-    expect(m.contact.phone).toBe('+995322550011');
-    expect(m.contact.whatsapp).toBe('995555123456');
-    expect(m.contact.email).toBe('hello@ampera.ge');
-    expect(m.contact.address).toBe('12 Kakheti Highway, Tbilisi');
-    expect(m.contact.hours).toBe('Mo-Sa 09:00-19:00');
+    expect(m.contact.phone).toBe('+995504441004');
+    expect(m.contact.whatsapp).toBe('995504441004');
+    expect(m.contact.hours).toBe('Mo-Su 09:00-24:00');
   });
   it('prefers env values when set', async () => {
     vi.resetModules();
     process.env.NEXT_PUBLIC_SHOP_PHONE = '+111';
     process.env.NEXT_PUBLIC_SHOP_WHATSAPP = '111';
-    process.env.NEXT_PUBLIC_SHOP_EMAIL = 'a@b.ge';
     const m = await import('./contact');
     expect(m.contact.phone).toBe('+111');
     expect(m.waLink('x')).toBe('https://wa.me/111?text=x');
     delete process.env.NEXT_PUBLIC_SHOP_PHONE;
     delete process.env.NEXT_PUBLIC_SHOP_WHATSAPP;
-    delete process.env.NEXT_PUBLIC_SHOP_EMAIL;
   });
   afterEach(() => {
     vi.resetModules();
@@ -41,7 +36,7 @@ describe('contact', () => {
 });
 
 describe('json-ld', () => {
-  const contactInfo = { phoneDisplay: '+995 32 255 00 11', address: '12 Kakheti Highway, Tbilisi', hours: 'Mo-Sa 09:00-19:00', email: 'hello@ampera.ge' };
+  const contactInfo = { phoneDisplay: '+995 32 255 00 11', address: '12 Kakheti Highway, Tbilisi', hours: 'Mo-Su 09:00-24:00', email: 'hello@ampera.ge' };
   it('emits LocalBusiness plus one Product per battery', () => {
     const doc = buildJsonLd('https://ampera.ge', contactInfo, [{ id: 's60', name: 'AMPER S60', price: 215, stock: 'in' }]);
     const graph = doc['@graph'] as Record<string, unknown>[];

@@ -62,7 +62,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const jsonLd = serializeJsonLd(
     buildJsonLd(
       siteUrl,
-      { phoneDisplay: contact.phoneDisplay, address: contact.address, hours: contact.hours, email: contact.email },
+      { phoneDisplay: contact.phoneDisplay, hours: contact.hours },
       catalog.map((b) => ({ id: b.id, name: b.name, price: b.price, stock: b.stock })),
       { inLanguage: lang, description: t.meta.description, faq: t.faq.items },
     ),
